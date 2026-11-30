@@ -87,7 +87,7 @@ Keep these files together: `generate_bismarckturm_laser_parts.ps1`, `generate_bi
 `Bismarckturm 2D` folder. The 3D build script (in the *Bismarckturm 3D* folder) writes them to:
 
 ```text
-C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output
+C:\path\to\Bismarckturm 3D\scaled_output
 ```
 
 The laser-parts script only reads the files you name. A relative path such as `.\01_base_and_hopper_birdfeeder_scale500mm_open.stl`
@@ -98,19 +98,19 @@ is looked up in the **current PowerShell folder**, so running it from `Bismarckt
 
 ```powershell
 # 1. Generate the STLs (about 2-3 minutes, several GB of free memory)
-& "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\build_bismarckturm_model_scaled.ps1" -Birdfeeder -Scale 0.5 -Open
+& "C:\path\to\Bismarckturm 3D\build_bismarckturm_model_scaled.ps1" -Birdfeeder -Scale 0.5 -Open
 
 # 2. Go back to the 2D folder
-Set-Location "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 2D"
+Set-Location "C:\path\to\Bismarckturm 2D"
 
 # 3. Check the exact file names (they contain the scale, e.g. scale500mm)
-dir "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output"
+dir "C:\path\to\Bismarckturm 3D\scaled_output"
 
 # 4. Generate the 2D parts, using full paths to the three section STLs
 .\generate_bismarckturm_laser_parts.ps1 `
-  -BaseStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\01_base_and_hopper_birdfeeder_scale500mm_open.stl" `
-  -TowerStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_birdfeeder_scale500mm_open.stl" `
-  -CrownStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_birdfeeder_scale500mm_open.stl" `
+  -BaseStl "C:\path\to\Bismarckturm 3D\scaled_output\01_base_and_hopper_birdfeeder_scale500mm_open.stl" `
+  -TowerStl "C:\path\to\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_birdfeeder_scale500mm_open.stl" `
+  -CrownStl "C:\path\to\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_birdfeeder_scale500mm_open.stl" `
   -Birdfeeder `
   -MaterialThickness 4 `
   -OutputFormat SVG,DXF `
@@ -120,6 +120,8 @@ dir "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output"
 * The build folder **accumulates** STLs: a 300 mm and a 500 mm run sit side by side, distinguished only by `scale300mm` / `scale500mm` in the
   file names. Use the three files with the **same** scale. The assembly STL (`00_full_…`) is not needed.
 * The output file names do not contain the scale or thickness, so give each run its own `-OutputDirectory` to keep results apart.
+
+**Using the Bismarckturm UI Application.** The UI application finds matching STL sets in `Bismarckturm 3D\scaled_output` and `Bismarckturm 3D\model_sets\*`, checks that the base, tower and crown files share the same scale, and builds the full-path command for you. The generator's optional `-Scale` parameter is an additional multiplier; the UI leaves it at its default of 1.0. See the UI folder's README for details.
 
 You need the three **section STLs** made by the 3D-printing script **at the same scale**:
 
@@ -188,9 +190,9 @@ generated, and check them with `dir`.
 ```powershell
 # Birdfeeder, 4 mm material, SVG and DXF output, default output folder
 .\generate_bismarckturm_laser_parts.ps1 `
-  -BaseStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\01_base_and_hopper_birdfeeder_scale500mm_open.stl" `
-  -TowerStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_birdfeeder_scale500mm_open.stl" `
-  -CrownStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_birdfeeder_scale500mm_open.stl" `
+  -BaseStl "C:\path\to\Bismarckturm 3D\scaled_output\01_base_and_hopper_birdfeeder_scale500mm_open.stl" `
+  -TowerStl "C:\path\to\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_birdfeeder_scale500mm_open.stl" `
+  -CrownStl "C:\path\to\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_birdfeeder_scale500mm_open.stl" `
   -Birdfeeder `
   -MaterialThickness 4 `
   -OutputFormat SVG,DXF
@@ -199,9 +201,9 @@ generated, and check them with `dir`.
 ```powershell
 # Tealight, 3 mm material, SVG only, custom output folder
 .\generate_bismarckturm_laser_parts.ps1 `
-  -BaseStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\01_base_and_hopper_tealight_scale300mm_open.stl" `
-  -TowerStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_tealight_scale300mm_open.stl" `
-  -CrownStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_tealight_scale300mm_open.stl" `
+  -BaseStl "C:\path\to\Bismarckturm 3D\scaled_output\01_base_and_hopper_tealight_scale300mm_open.stl" `
+  -TowerStl "C:\path\to\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_tealight_scale300mm_open.stl" `
+  -CrownStl "C:\path\to\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_tealight_scale300mm_open.stl" `
   -Tealight `
   -MaterialThickness 3 `
   -OutputFormat SVG `
@@ -211,9 +213,9 @@ generated, and check them with `dir`.
 ```powershell
 # Birdfeeder, 6 mm material, DXF only
 .\generate_bismarckturm_laser_parts.ps1 `
-  -BaseStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\01_base_and_hopper_birdfeeder_scale500mm_open.stl" `
-  -TowerStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_birdfeeder_scale500mm_open.stl" `
-  -CrownStl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_birdfeeder_scale500mm_open.stl" `
+  -BaseStl "C:\path\to\Bismarckturm 3D\scaled_output\01_base_and_hopper_birdfeeder_scale500mm_open.stl" `
+  -TowerStl "C:\path\to\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_birdfeeder_scale500mm_open.stl" `
+  -CrownStl "C:\path\to\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_birdfeeder_scale500mm_open.stl" `
   -Birdfeeder `
   -MaterialThickness 6 `
   -OutputFormat DXF
@@ -233,17 +235,17 @@ Python equivalents (Windows command prompt):
 
 ```bat
 python generate_bismarckturm_laser_parts.py ^
-  --base-stl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\01_base_and_hopper_tealight_scale300mm_open.stl" ^
-  --tower-stl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_tealight_scale300mm_open.stl" ^
-  --crown-stl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_tealight_scale300mm_open.stl" ^
+  --base-stl "C:\path\to\Bismarckturm 3D\scaled_output\01_base_and_hopper_tealight_scale300mm_open.stl" ^
+  --tower-stl "C:\path\to\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_tealight_scale300mm_open.stl" ^
+  --crown-stl "C:\path\to\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_tealight_scale300mm_open.stl" ^
   --model tealight ^
   --material-thickness 3 ^
   --output-format svg
 
 python generate_bismarckturm_laser_parts.py ^
-  --base-stl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\01_base_and_hopper_birdfeeder_scale500mm_open.stl" ^
-  --tower-stl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_birdfeeder_scale500mm_open.stl" ^
-  --crown-stl "C:\Users\atlau\Desktop\SolidCraft Projects\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_birdfeeder_scale500mm_open.stl" ^
+  --base-stl "C:\path\to\Bismarckturm 3D\scaled_output\01_base_and_hopper_birdfeeder_scale500mm_open.stl" ^
+  --tower-stl "C:\path\to\Bismarckturm 3D\scaled_output\02_hollow_tower_shaft_birdfeeder_scale500mm_open.stl" ^
+  --crown-stl "C:\path\to\Bismarckturm 3D\scaled_output\03_lift_off_crown_lid_birdfeeder_scale500mm_open.stl" ^
   --model birdfeeder ^
   --material-thickness 4 ^
   --output-format svg,dxf
@@ -557,3 +559,4 @@ fire extinguisher nearby. Cut only materials approved for your machine. Wood and
 - [ ] Nothing outside the margin; parts at least kerf + spacing apart.
 - [ ] Layers assigned the right laser settings; no double kerf offset in the software.
 - [ ] Safety: material approved, extraction on, and (tealight) LED or heat-resistant holder.
+

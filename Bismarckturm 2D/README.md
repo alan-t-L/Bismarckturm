@@ -54,6 +54,11 @@ Cut a joint test coupon from your actual material before the real parts:
 ```powershell
 .\generate_bismarckturm_laser_parts.ps1 -TestCoupon -MaterialThickness 4 -Kerf 0.2 -JointClearance 0.2
 ```
+## STL sets and scale
+
+The 2D generator needs three section STLs from the same model scale: base and hopper, hollow tower shaft, and lift-off crown lid. The generator's optional `-Scale` parameter is an additional multiplier and should normally be left at its default of 1.0.
+
+The **Bismarckturm UI Application** finds matching STL sets in `Bismarckturm 3D\scaled_output` and `Bismarckturm 3D\model_sets\*`, checks that the base, tower and crown files share the same scale, and builds the full-path command for you. See the UI folder's README for details.
 
 ## Verified runs
 

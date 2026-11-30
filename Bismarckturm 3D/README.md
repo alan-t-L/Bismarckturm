@@ -37,6 +37,12 @@ STL files are written to `scaled_output` next to the script. File names contain 
 
 Every scale you build stays in the folder side by side. A run takes about 2-3 minutes and needs a few GB of free memory. Each section is checked to be watertight with exactly one shell.
 
+## Using the STLs for laser-cut parts
+
+The section STLs (parts 1, 2 and 3) are the input for the 2D laser-cutting workflow in `..\Bismarckturm 2D`. The base, tower and crown STLs passed to the 2D generator must come from the same model scale. The 2D generator's optional `-Scale` parameter is an additional multiplier and should normally be left at its default of 1.0.
+
+The **Bismarckturm UI Application** finds matching STL sets and builds the full-path command for the 2D generator. See the UI folder's README for details.
+
 ## Notes
 
 - Joint clearance is proportional (0.35 mm x scale).

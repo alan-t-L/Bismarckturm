@@ -216,6 +216,12 @@ The other parts follow the same pattern, e.g. `02_hollow_tower_shaft_tealight_sc
 `00_full_bismarckturm_assembly_birdfeeder_scale250mm_open.stl`. A new run with identical settings overwrites the earlier
 files with the same names (the script says so).
 
+## 8a. Using the STLs for laser-cut parts
+
+The section STLs (parts 1, 2 and 3) are the input for the 2D laser-cutting workflow in `..\Bismarckturm 2D`. The base, tower and crown STLs passed to the 2D generator must come from the same model scale. The 2D generator's optional `-Scale` parameter is an additional multiplier and should normally be left at its default of 1.0.
+
+The **Bismarckturm UI Application** finds matching STL sets and builds the full-path command for the 2D generator. See the UI folder's README for details.
+
 ---
 
 ## 9. Printing recommendations
