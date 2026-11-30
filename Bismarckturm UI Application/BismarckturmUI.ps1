@@ -396,7 +396,7 @@ $c3.P3   = New-Check '3  Lift-off crown lid' $true
 $c3.PAsm = New-Check 'asm  Full assembly (viewing only)' $true
 Add-Row $t3 'Parts to generate' (New-FlowRow @($c3.P1, $c3.P2, $c3.P3, $c3.PAsm))
 
-Add-Row $t3 '' (New-Note ('3D model output (STL files) are output to folder "...\Bismarckturm 3D\scaled_output".' + "`r`n" + 'A build could take a few minutes, needs a few GB of free memory and writes STL files' + "`r`n" + 'of roughly 60-125 MB each (the assembly about 300 MB).' + "`r`n" + 'If you intend to use the STL files as source files for making 2D laser-cutter parts,' + "`r`n" + 'select parts 1, 2 and 3, and ensure that the same model scale is selected for generation' + "`r`n" + 'on the "2D laser-cutter parts (SVG / DXF)" tab.'))
+Add-Row $t3 '' (New-Note ('3D model output (STL files) are output to folder "...\Bismarckturm 3D\scaled_output".' + "`r`n" + 'A build could take a few minutes, needs a few GB of free memory and writes STL files' + "`r`n" + 'of roughly 60-125 MB each (the assembly about 300 MB).' + "`r`n" + 'If you intend to use the STL files as source files for making 2D laser-cutter parts,' + "`r`n" + 'select parts 1, 2 and 3, then choose the matching STL set on the 2D tab;' + "`r`n" + 'the base, tower and crown must be from the same model scale.'))
 
 function Update-3D {
     if (-not $script:Ready) { return }
@@ -843,6 +843,7 @@ catch {
         "The Bismarckturm UI stopped with an error:`r`n`r`n$($_.Exception.Message)`r`n`r`n$($_.ScriptStackTrace)",
         'Bismarckturm', 'OK', 'Error') | Out-Null
 }
+
 
 
 
